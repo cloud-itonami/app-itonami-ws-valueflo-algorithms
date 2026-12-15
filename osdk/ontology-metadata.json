@@ -1,0 +1,2292 @@
+{
+  "actionTypes": {
+    "build-flow-graph": {
+      "apiName": "build-flow-graph",
+      "description": "Constructs a new directed flow graph from nodes and links, refusing cyclic recipes.",
+      "displayName": "Build Flow Graph",
+      "operations": [
+        {
+          "objectTypeApiName": "FlowGraph",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "builtAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuiltAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "graphId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GraphId",
+          "required": true,
+          "typeClasses": []
+        },
+        "isAcyclic": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAcyclic",
+          "required": true,
+          "typeClasses": []
+        },
+        "linkCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "LinkCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "nodeCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NodeCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.build-flow-graph",
+      "status": "ACTIVE"
+    },
+    "compute-critical-path": {
+      "apiName": "compute-critical-path",
+      "description": "Schedules the longest path through a process network to determine minimum duration.",
+      "displayName": "Compute Critical Path",
+      "operations": [
+        {
+          "objectTypeApiName": "CriticalPath",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "activityCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActivityCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "graphId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GraphId",
+          "required": false,
+          "typeClasses": []
+        },
+        "hasSlack": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasSlack",
+          "required": true,
+          "typeClasses": []
+        },
+        "pathId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PathId",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalDuration": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalDuration",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.compute-critical-path",
+      "status": "ACTIVE"
+    },
+    "evaluate-value-equation": {
+      "apiName": "evaluate-value-equation",
+      "description": "Evaluates a value equation over the flow graph to recognise economic contribution.",
+      "displayName": "Evaluate Value Equation",
+      "operations": [
+        {
+          "objectTypeApiName": "ValueEquation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "contributionWeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ContributionWeight",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "equationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EquationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "expression": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Expression",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "graphId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GraphId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resultValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ResultValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.evaluate-value-equation",
+      "status": "ACTIVE"
+    },
+    "execute-value-rollup": {
+      "apiName": "execute-value-rollup",
+      "description": "Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup.",
+      "displayName": "Execute Value Rollup",
+      "operations": [
+        {
+          "objectTypeApiName": "ValueRollup",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "depth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Depth",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "equationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EquationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "graphId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GraphId",
+          "required": false,
+          "typeClasses": []
+        },
+        "includesCost": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IncludesCost",
+          "required": true,
+          "typeClasses": []
+        },
+        "rolledValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RolledValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "rollupId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RollupId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.execute-value-rollup",
+      "status": "ACTIVE"
+    },
+    "record-cash-flow": {
+      "apiName": "record-cash-flow",
+      "description": "Records a monetary flow event in the value network for economic evidence and backfill.",
+      "displayName": "Record Cash Flow",
+      "operations": [
+        {
+          "objectTypeApiName": "CashFlow",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "amount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Amount",
+          "required": true,
+          "typeClasses": []
+        },
+        "cashFlowId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CashFlowId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "direction": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Direction",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isSettled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSettled",
+          "required": true,
+          "typeClasses": []
+        },
+        "occurredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OccurredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "traceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TraceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-cash-flow",
+      "status": "ACTIVE"
+    },
+    "resolve-track-trace": {
+      "apiName": "resolve-track-trace",
+      "description": "Resolves resource lineage across the value network, extending artefact lineage to full provenance.",
+      "displayName": "Resolve Track and Trace",
+      "operations": [
+        {
+          "objectTypeApiName": "TrackTrace",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hopCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "HopCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceResource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceResource",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetResource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetResource",
+          "required": true,
+          "typeClasses": []
+        },
+        "traceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TraceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "tracedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TracedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.resolve-track-trace",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-ws-valueflo-algorithms under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CashFlow": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "tracedResource",
+          "cardinality": "ONE",
+          "displayName": "tracedResource",
+          "foreignKeyPropertyApiName": "traceId",
+          "linkTypeRid": "ri.TrackTrace.trace-follows-cash-flow.CashFlow",
+          "objectTypeApiName": "TrackTrace",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CashFlow",
+        "datasources": [],
+        "description": "A temporal representation of monetary flows through the value network, used for economic evidence and backfill operations.",
+        "displayName": "Cash Flow",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "cashFlowId",
+        "properties": {
+          "amount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Amount",
+            "rid": "ri.CashFlow.amount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cashFlowId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CashFlowId",
+            "rid": "ri.CashFlow.cashFlowId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CashFlow.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "direction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Direction",
+            "rid": "ri.CashFlow.direction",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CashFlow.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CashFlow.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CashFlow.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSettled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSettled",
+            "rid": "ri.CashFlow.isSettled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "occurredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OccurredAt",
+            "rid": "ri.CashFlow.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "traceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TraceId",
+            "rid": "ri.CashFlow.traceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CashFlow.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CashFlow.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CashFlow",
+        "status": "ACTIVE",
+        "titleProperty": "cashFlowId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CriticalPath": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "containingGraph",
+          "cardinality": "ONE",
+          "displayName": "containingGraph",
+          "foreignKeyPropertyApiName": "graphId",
+          "linkTypeRid": "ri.FlowGraph.graph-contains-node.CriticalPath",
+          "objectTypeApiName": "FlowGraph",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CriticalPath",
+        "datasources": [],
+        "description": "The longest path through a process network that determines minimum project duration; previously no algorithm scheduled process networks.",
+        "displayName": "Critical Path",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "pathId",
+        "properties": {
+          "activityCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActivityCount",
+            "rid": "ri.CriticalPath.activityCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.CriticalPath.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CriticalPath.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CriticalPath.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CriticalPath.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CriticalPath.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "graphId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GraphId",
+            "rid": "ri.CriticalPath.graphId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hasSlack": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasSlack",
+            "rid": "ri.CriticalPath.hasSlack",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pathId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PathId",
+            "rid": "ri.CriticalPath.pathId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalDuration": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalDuration",
+            "rid": "ri.CriticalPath.totalDuration",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CriticalPath.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CriticalPath.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CriticalPath",
+        "status": "ACTIVE",
+        "titleProperty": "pathId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FlowGraph": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "criticalPaths",
+          "cardinality": "MANY",
+          "displayName": "criticalPaths",
+          "linkTypeRid": "ri.FlowGraph.graph-contains-node.CriticalPath",
+          "objectTypeApiName": "CriticalPath",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "valueEquations",
+          "cardinality": "MANY",
+          "displayName": "valueEquations",
+          "linkTypeRid": "ri.FlowGraph.graph-feeds-equation.ValueEquation",
+          "objectTypeApiName": "ValueEquation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "valueRollups",
+          "cardinality": "MANY",
+          "displayName": "valueRollups",
+          "linkTypeRid": "ri.FlowGraph.rollup-derives-from-graph.ValueRollup",
+          "objectTypeApiName": "ValueRollup",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FlowGraph",
+        "datasources": [],
+        "description": "A directed graph composed of nodes and links that serves as the shared substrate for all valueflow algorithms; cyclic recipes are refused here.",
+        "displayName": "Flow Graph",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "graphId",
+        "properties": {
+          "builtAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BuiltAt",
+            "rid": "ri.FlowGraph.builtAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FlowGraph.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FlowGraph.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FlowGraph.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FlowGraph.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "graphId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GraphId",
+            "rid": "ri.FlowGraph.graphId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isAcyclic": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsAcyclic",
+            "rid": "ri.FlowGraph.isAcyclic",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "linkCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LinkCount",
+            "rid": "ri.FlowGraph.linkCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "NodeCount",
+            "rid": "ri.FlowGraph.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FlowGraph.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FlowGraph.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FlowGraph",
+        "status": "ACTIVE",
+        "titleProperty": "graphId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "TrackTrace": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "cashFlows",
+          "cardinality": "MANY",
+          "displayName": "cashFlows",
+          "linkTypeRid": "ri.TrackTrace.trace-follows-cash-flow.CashFlow",
+          "objectTypeApiName": "CashFlow",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "TrackTrace",
+        "datasources": [],
+        "description": "Resource lineage tracking that extends artefact lineage to full resource provenance across the value network.",
+        "displayName": "Track and Trace",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "traceId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.TrackTrace.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.TrackTrace.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.TrackTrace.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TrackTrace.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hopCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HopCount",
+            "rid": "ri.TrackTrace.hopCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceResource": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceResource",
+            "rid": "ri.TrackTrace.sourceResource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetResource": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetResource",
+            "rid": "ri.TrackTrace.targetResource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "traceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TraceId",
+            "rid": "ri.TrackTrace.traceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tracedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TracedAt",
+            "rid": "ri.TrackTrace.tracedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.TrackTrace.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.TrackTrace.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.TrackTrace",
+        "status": "ACTIVE",
+        "titleProperty": "traceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ValueEquation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceGraph",
+          "cardinality": "ONE",
+          "displayName": "sourceGraph",
+          "foreignKeyPropertyApiName": "graphId",
+          "linkTypeRid": "ri.FlowGraph.graph-feeds-equation.ValueEquation",
+          "objectTypeApiName": "FlowGraph",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "valueRollups",
+          "cardinality": "MANY",
+          "displayName": "valueRollups",
+          "linkTypeRid": "ri.ValueEquation.equation-influences-rollup.ValueRollup",
+          "objectTypeApiName": "ValueRollup",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ValueEquation",
+        "datasources": [],
+        "description": "A mathematical expression that recognises economic contribution across a value network, distinct from credit-based mechanisms.",
+        "displayName": "Value Equation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "equationId",
+        "properties": {
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.ValueEquation.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contributionWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ContributionWeight",
+            "rid": "ri.ValueEquation.contributionWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ValueEquation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ValueEquation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "equationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EquationId",
+            "rid": "ri.ValueEquation.equationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ValueEquation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expression": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Expression",
+            "rid": "ri.ValueEquation.expression",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ValueEquation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "graphId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GraphId",
+            "rid": "ri.ValueEquation.graphId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resultValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ResultValue",
+            "rid": "ri.ValueEquation.resultValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ValueEquation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ValueEquation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ValueEquation",
+        "status": "ACTIVE",
+        "titleProperty": "equationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ValueRollup": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceGraph",
+          "cardinality": "ONE",
+          "displayName": "sourceGraph",
+          "foreignKeyPropertyApiName": "graphId",
+          "linkTypeRid": "ri.FlowGraph.rollup-derives-from-graph.ValueRollup",
+          "objectTypeApiName": "FlowGraph",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "contributingEquation",
+          "cardinality": "ONE",
+          "displayName": "contributingEquation",
+          "foreignKeyPropertyApiName": "equationId",
+          "linkTypeRid": "ri.ValueEquation.equation-influences-rollup.ValueRollup",
+          "objectTypeApiName": "ValueEquation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ValueRollup",
+        "datasources": [],
+        "description": "An aggregation that rolls economic value (not merely cost) upward through a bill-of-materials or resource hierarchy.",
+        "displayName": "Value Rollup",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "rollupId",
+        "properties": {
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.ValueRollup.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ValueRollup.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "depth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Depth",
+            "rid": "ri.ValueRollup.depth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ValueRollup.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "equationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EquationId",
+            "rid": "ri.ValueRollup.equationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ValueRollup.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ValueRollup.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "graphId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GraphId",
+            "rid": "ri.ValueRollup.graphId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "includesCost": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IncludesCost",
+            "rid": "ri.ValueRollup.includesCost",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rolledValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RolledValue",
+            "rid": "ri.ValueRollup.rolledValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rollupId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RollupId",
+            "rid": "ri.ValueRollup.rollupId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ValueRollup.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ValueRollup.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ValueRollup",
+        "status": "ACTIVE",
+        "titleProperty": "rollupId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiWsValuefloAlgorithms",
+    "description": "Ontology for directed-graph value-flow algorithms including critical path, value rollup, dependent demand, track-and-trace, and cash flow analysis over economic resource networks.",
+    "displayName": "Valueflows Network Algorithms",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ws-valueflo-algorithms-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

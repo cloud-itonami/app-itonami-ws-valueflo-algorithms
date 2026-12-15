@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ws-valueflo-algorithms
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.valuefloalgorithms.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ws-valueflo-algorithms")
+  (:iri-base "https://itonami.cloud/ns/valueflo-algorithms#")
+
+  (class :valueflo-algorithms/FlowGraph
+    (:extends [:kotoba/Resource])
+    (:implements [:valueflo-algorithms/DomainGovernedArtifact])
+    (:primary-key :valueflo-algorithms/graphId)
+    (:required [:valueflo-algorithms/graphId :valueflo-algorithms/nodeCount :valueflo-algorithms/linkCount :valueflo-algorithms/isAcyclic :valueflo-algorithms/builtAt])
+    (:invariant "A FlowGraph must be acyclic; cyclic recipes are refused at graph construction time.")
+    (:meaning "Structural invariant for FlowGraph"))
+
+  (class :valueflo-algorithms/ValueEquation
+    (:extends [:kotoba/Resource])
+    (:implements [:valueflo-algorithms/DomainGovernedArtifact])
+    (:primary-key :valueflo-algorithms/equationId)
+    (:required [:valueflo-algorithms/equationId :valueflo-algorithms/expression :valueflo-algorithms/resultValue :valueflo-algorithms/contributionWeight :valueflo-algorithms/computedAt :valueflo-algorithms/graphId])
+    (:invariant "A ValueEquation must assign a non-negative contributionWeight to each participant in the network.")
+    (:meaning "Semantic role for ValueEquation"))
+
+  (class :valueflo-algorithms/CriticalPath
+    (:extends [:kotoba/Resource])
+    (:implements [:valueflo-algorithms/DomainGovernedArtifact])
+    (:primary-key :valueflo-algorithms/pathId)
+    (:required [:valueflo-algorithms/pathId :valueflo-algorithms/totalDuration :valueflo-algorithms/activityCount :valueflo-algorithms/hasSlack :valueflo-algorithms/computedAt :valueflo-algorithms/graphId])
+    (:invariant "A TrackTrace must connect a sourceResource to a targetResource through a finite chain of intermediate resources with hopCount >= 0.")
+    (:meaning "Provenance invariant for TrackTrace"))
+
+  (class :valueflo-algorithms/ValueRollup
+    (:extends [:kotoba/Resource])
+    (:implements [:valueflo-algorithms/DomainGovernedArtifact])
+    (:primary-key :valueflo-algorithms/rollupId)
+    (:required [:valueflo-algorithms/rollupId :valueflo-algorithms/rolledValue :valueflo-algorithms/depth :valueflo-algorithms/includesCost :valueflo-algorithms/computedAt :valueflo-algorithms/graphId :valueflo-algorithms/equationId])
+    (:invariant "A ValueRollup must produce a rolledValue that is greater than or equal to the sum of its leaf-level values.")
+    (:meaning "Rollup invariant for ValueRollup"))
+
+  (class :valueflo-algorithms/TrackTrace
+    (:extends [:kotoba/Resource])
+    (:implements [:valueflo-algorithms/DomainGovernedArtifact])
+    (:primary-key :valueflo-algorithms/traceId)
+    (:required [:valueflo-algorithms/traceId :valueflo-algorithms/sourceResource :valueflo-algorithms/targetResource :valueflo-algorithms/hopCount :valueflo-algorithms/tracedAt])
+    (:invariant "A CashFlow must have a direction of either 'inflow' or 'outflow' and a non-negative amount.")
+    (:meaning "Temporal invariant for CashFlow"))
+
+  (class :valueflo-algorithms/CashFlow
+    (:extends [:kotoba/Resource])
+    (:implements [:valueflo-algorithms/DomainGovernedArtifact])
+    (:primary-key :valueflo-algorithms/cashFlowId)
+    (:required [:valueflo-algorithms/cashFlowId :valueflo-algorithms/amount :valueflo-algorithms/direction :valueflo-algorithms/isSettled :valueflo-algorithms/occurredAt :valueflo-algorithms/traceId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A temporal representation of monetary flows through the value network, used for economic evidence and backfill operations."))
+
+  (relation :valueflo-algorithms/graphContainsNode
+    (:from :valueflo-algorithms/FlowGraph)
+    (:to :valueflo-algorithms/CriticalPath)
+    (:foreign-key :valueflo-algorithms/graphId))
+
+  (relation :valueflo-algorithms/graphFeedsEquation
+    (:from :valueflo-algorithms/FlowGraph)
+    (:to :valueflo-algorithms/ValueEquation)
+    (:foreign-key :valueflo-algorithms/graphId))
+
+  (relation :valueflo-algorithms/rollupDerivesFromGraph
+    (:from :valueflo-algorithms/FlowGraph)
+    (:to :valueflo-algorithms/ValueRollup)
+    (:foreign-key :valueflo-algorithms/graphId))
+
+  (relation :valueflo-algorithms/traceFollowsCashFlow
+    (:from :valueflo-algorithms/TrackTrace)
+    (:to :valueflo-algorithms/CashFlow)
+    (:foreign-key :valueflo-algorithms/traceId))
+
+  (relation :valueflo-algorithms/equationInfluencesRollup
+    (:from :valueflo-algorithms/ValueEquation)
+    (:to :valueflo-algorithms/ValueRollup)
+    (:foreign-key :valueflo-algorithms/equationId))
+
+  (action :valueflo-algorithms/build-flow-graph
+    (:target :valueflo-algorithms/FlowGraph)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Constructs a new directed flow graph from nodes and links, refusing cyclic recipes."))
+
+  (action :valueflo-algorithms/compute-critical-path
+    (:target :valueflo-algorithms/CriticalPath)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules the longest path through a process network to determine minimum duration."))
+
+  (action :valueflo-algorithms/evaluate-value-equation
+    (:target :valueflo-algorithms/ValueEquation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates a value equation over the flow graph to recognise economic contribution."))
+
+  (action :valueflo-algorithms/execute-value-rollup
+    (:target :valueflo-algorithms/ValueRollup)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup."))
+
+  (action :valueflo-algorithms/resolve-track-trace
+    (:target :valueflo-algorithms/TrackTrace)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Resolves resource lineage across the value network, extending artefact lineage to full provenance."))
+
+  (action :valueflo-algorithms/record-cash-flow
+    (:target :valueflo-algorithms/CashFlow)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a monetary flow event in the value network for economic evidence and backfill."))
+
+)

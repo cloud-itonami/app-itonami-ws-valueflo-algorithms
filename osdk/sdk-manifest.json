@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ws-valueflo-algorithms-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiWsValuefloAlgorithms",
+  "ontologySha256": "9d50d51cf1ed8154c80781add8424e054aed8e233613faac2a9781a3180620b1",
+  "ontologyMetadataSha256": "be4d08f8f7f976a8698c797e54fa43c13b0a8e3b3691e638b3897457d3b0a525",
+  "sdkTreeSha256": "e34faebc1d2f44c57e8cb111b536b18abeb80b357e1d3696e5aa0ea961ef63ba",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "05bb8aa092172494beb5036e8487a888e44c9a8c6e5ffb50e239c946df699eda"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "32fac0a077bd229e4cfe7063e3d6b2299d56069d84c5715975204d6f40120884"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1460a7ee9eb158b4d6784a0b6cca3edb84dcde3393bfda36101847c9869c541f"
+    },
+    {
+      "path": "sdk/ontology/actions/buildFlowGraph.ts",
+      "sha256": "3c355ed97716147702735970dc8c53359ce44e2bb235d2d266052b55b54ec3d5"
+    },
+    {
+      "path": "sdk/ontology/actions/computeCriticalPath.ts",
+      "sha256": "f22863bc800385c3c342660f4b0ef4d8d0a4f9b84cffacf4996d9b3d5446af80"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateValueEquation.ts",
+      "sha256": "9f4a4052d3a19bf073d671aa16d7b0dac9b0eed246bd295bd0bce3f0537ad71a"
+    },
+    {
+      "path": "sdk/ontology/actions/executeValueRollup.ts",
+      "sha256": "4f1891166a6e506b5249b10bf6db85154faba0fed5d2de429ff17cbc16d2078f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCashFlow.ts",
+      "sha256": "d45bde7c63bde4dd1a198903c2b23445d13c0e2b7c07ecf9fd80e92fc9abfbba"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveTrackTrace.ts",
+      "sha256": "efd1c194e0459e62d2e102cbdbda64d793e1a944f3629a28eb7a6c2020cd982f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4705d1999aacc42773eafb8a75f8d497ad1dd9bc4c65cb9dbfdcbbf698a831c5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b34e701f282e9396157f685ce8d70700ccbf0b54424bd94180203941f18c27e3"
+    },
+    {
+      "path": "sdk/ontology/objects/CashFlow.ts",
+      "sha256": "d1e1d68dd264b7337b1038c03dd505d6d6330f24e779e2a094e96fa9f24cbdb6"
+    },
+    {
+      "path": "sdk/ontology/objects/CriticalPath.ts",
+      "sha256": "aa56de779775b6e1fcd04f4b89b13a451d48a7afd7e2ff42f62cbc2a6a5f5943"
+    },
+    {
+      "path": "sdk/ontology/objects/FlowGraph.ts",
+      "sha256": "10510a43b07d6e64517f708013e95f9adaed9d10597e8686866eb4953004bf18"
+    },
+    {
+      "path": "sdk/ontology/objects/TrackTrace.ts",
+      "sha256": "3b85ea3b2461e5b70a9feebd11a581952a666ce9cf3bb0e04b5f5ac56575f156"
+    },
+    {
+      "path": "sdk/ontology/objects/ValueEquation.ts",
+      "sha256": "7a9baed5e4eb7207285e76152c1b27a5f4a6d421d7d08ae7adc323142f632c6e"
+    },
+    {
+      "path": "sdk/ontology/objects/ValueRollup.ts",
+      "sha256": "ba8459f323f3d63907b50deb2953e7c128d048b548de48cb1cbcd35275938769"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
