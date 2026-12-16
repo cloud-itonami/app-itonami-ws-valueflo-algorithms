@@ -17,15 +17,18 @@ import type {
 
 export namespace CriticalPath {
   export type PropertyKeys =
-    | 'activityCount'
-    | 'computedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'earliestStart'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'graphId'
-    | 'hasSlack'
-    | 'pathId'
+    | 'isScheduleCritical'
+    | 'latestFinish'
+    | 'ontologyVerificationState'
+    | 'pathLength'
+    | 'repositoryAnchorId'
     | 'totalDuration'
     | 'updatedAt'
     | 'validationDigest';
@@ -38,15 +41,9 @@ export namespace CriticalPath {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activityCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComputedAt'
-     */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +53,21 @@ export namespace CriticalPath {
     /**
      *   property status: active
      *
+     *   display name: 'EarliestStart'
+     */
+    readonly earliestStart: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,21 +83,33 @@ export namespace CriticalPath {
     /**
      *   property status: active
      *
-     *   display name: 'GraphId'
+     *   display name: 'IsScheduleCritical'
      */
-    readonly graphId: $PropType['string'] | undefined;
+    readonly isScheduleCritical: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasSlack'
+     *   display name: 'LatestFinish'
      */
-    readonly hasSlack: $PropType['boolean'] | undefined;
+    readonly latestFinish: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PathId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pathId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PathLength'
+     */
+    readonly pathLength: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface CriticalPath extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CriticalPath';
-  primaryKeyApiName: 'pathId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CriticalPath.ObjectSet;
     props: CriticalPath.Props;
     linksType: CriticalPath.Links;
     strictProps: CriticalPath.StrictProps;
-    requiredProps: 'pathId';
+    requiredProps: 'entityId';
     apiName: 'CriticalPath';
-    description: 'The longest path through a process network that determines minimum project duration; previously no algorithm scheduled process networks.';
+    description: 'The longest path through a process network, identifying the sequence of tasks that determines minimum project duration.';
     displayName: 'Critical Path';
     icon: {
       type: 'blueprint';
@@ -146,30 +167,24 @@ export interface CriticalPath extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       containingGraph: $ObjectMetadata.Link<FlowGraph, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pathId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activityCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComputedAt'
-       */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +194,21 @@ export interface CriticalPath extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EarliestStart'
+       */
+      earliestStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +224,33 @@ export interface CriticalPath extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GraphId'
+       *   display name: 'IsScheduleCritical'
        */
-      graphId: $PropertyDef<'string', 'nullable', 'single'>;
+      isScheduleCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasSlack'
+       *   display name: 'LatestFinish'
        */
-      hasSlack: $PropertyDef<'boolean', 'nullable', 'single'>;
+      latestFinish: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PathId'
+       *   display name: 'OntologyVerificationState'
        */
-      pathId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PathLength'
+       */
+      pathLength: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface CriticalPath extends $ObjectTypeDefinition {
     };
     rid: 'ri.CriticalPath';
     status: 'ACTIVE';
-    titleProperty: 'pathId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const CriticalPath = {
   type: 'object',
   apiName: 'CriticalPath',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pathId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CriticalPath',

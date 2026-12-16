@@ -11,20 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeCriticalPath {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activityCount: {
-      displayName: 'ActivityCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    computedAt: {
-      displayName: 'ComputedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    earliestStart: {
+      displayName: 'EarliestStart';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -34,6 +34,12 @@ export namespace computeCriticalPath {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,22 +53,34 @@ export namespace computeCriticalPath {
       nullable: false;
       type: 'string';
     };
-    graphId: {
-      displayName: 'GraphId';
+    isScheduleCritical: {
+      displayName: 'IsScheduleCritical';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    latestFinish: {
+      displayName: 'LatestFinish';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    hasSlack: {
-      displayName: 'HasSlack';
+    pathLength: {
+      displayName: 'PathLength';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'integer';
     };
-    pathId: {
-      displayName: 'PathId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     totalDuration: {
@@ -86,26 +104,32 @@ export namespace computeCriticalPath {
   };
 
   /**
-   * Schedules the longest path through a process network to determine minimum duration.
+   * Schedules a process network and identifies the critical path through the flow graph.
    */
   export interface Params {
-    readonly activityCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly earliestStart: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isScheduleCritical?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly hasSlack: ActionParam.PrimitiveType<'boolean'>;
+    readonly latestFinish?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly pathId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pathLength: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalDuration: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +141,7 @@ export namespace computeCriticalPath {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Schedules the longest path through a process network to determine minimum duration.
+     * Schedules a process network and identifies the critical path through the flow graph.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeCriticalPath.Params,
@@ -132,21 +156,24 @@ export namespace computeCriticalPath {
 }
 
 /**
- * Schedules the longest path through a process network to determine minimum duration.
+ * Schedules a process network and identifies the critical path through the flow graph.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} activityCount
- * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} earliestStart
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [graphId]
- * @param {ActionParam.PrimitiveType<"boolean">} hasSlack
- * @param {ActionParam.PrimitiveType<"string">} pathId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isScheduleCritical]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [latestFinish]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} pathLength
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} totalDuration
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace computeCriticalPath {
 export interface computeCriticalPath extends ActionDefinition<computeCriticalPath.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeCriticalPath';
-    description: 'Schedules the longest path through a process network to determine minimum duration.';
+    description: 'Schedules a process network and identifies the critical path through the flow graph.';
     displayName: 'Compute Critical Path';
     modifiedEntities: {
       CriticalPath: {

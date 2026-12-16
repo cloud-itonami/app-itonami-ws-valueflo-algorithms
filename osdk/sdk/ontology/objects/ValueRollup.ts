@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlowGraph } from './FlowGraph.js';
-import type { ValueEquation } from './ValueEquation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,33 @@ import type {
 
 export namespace ValueRollup {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'computedAt'
+    | 'costComponent'
     | 'createdAt'
-    | 'depth'
     | 'egressPermitted'
-    | 'equationId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'graphId'
-    | 'includesCost'
-    | 'rolledValue'
-    | 'rollupId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'rollupDepth'
+    | 'totalValue'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'valueComponent';
 
   export interface Links {
-    readonly contributingEquation: $SingleLinkAccessor<ValueEquation>;
-    readonly sourceGraph: $SingleLinkAccessor<FlowGraph>;
+    readonly sourceGraphs: FlowGraph.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +53,15 @@ export namespace ValueRollup {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CostComponent'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly costComponent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Depth'
+     *   display name: 'CreatedAt'
      */
-    readonly depth: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -65,9 +71,9 @@ export namespace ValueRollup {
     /**
      *   property status: active
      *
-     *   display name: 'EquationId'
+     *   display name: 'EntityId'
      */
-    readonly equationId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +89,27 @@ export namespace ValueRollup {
     /**
      *   property status: active
      *
-     *   display name: 'GraphId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly graphId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IncludesCost'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly includesCost: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RolledValue'
+     *   display name: 'RollupDepth'
      */
-    readonly rolledValue: $PropType['double'] | undefined;
+    readonly rollupDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RollupId'
+     *   display name: 'TotalValue'
      */
-    readonly rollupId: $PropType['string'];
+    readonly totalValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +122,12 @@ export namespace ValueRollup {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValueComponent'
+     */
+    readonly valueComponent: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,16 +149,16 @@ export interface ValueRollup extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ValueRollup';
-  primaryKeyApiName: 'rollupId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ValueRollup.ObjectSet;
     props: ValueRollup.Props;
     linksType: ValueRollup.Links;
     strictProps: ValueRollup.StrictProps;
-    requiredProps: 'rollupId';
+    requiredProps: 'entityId';
     apiName: 'ValueRollup';
-    description: 'An aggregation that rolls economic value (not merely cost) upward through a bill-of-materials or resource hierarchy.';
+    description: 'Aggregated value computation that rolls value contributions across the flow graph, extending beyond cost-only rollup.';
     displayName: 'Value Rollup';
     icon: {
       type: 'blueprint';
@@ -155,19 +167,24 @@ export interface ValueRollup extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingEquation: $ObjectMetadata.Link<ValueEquation, false>;
-      sourceGraph: $ObjectMetadata.Link<FlowGraph, false>;
+      sourceGraphs: $ObjectMetadata.Link<FlowGraph, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'rollupId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +194,15 @@ export interface ValueRollup extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CostComponent'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      costComponent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Depth'
+       *   display name: 'CreatedAt'
        */
-      depth: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +212,9 @@ export interface ValueRollup extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquationId'
+       *   display name: 'EntityId'
        */
-      equationId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +230,27 @@ export interface ValueRollup extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GraphId'
+       *   display name: 'OntologyVerificationState'
        */
-      graphId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IncludesCost'
+       *   display name: 'RepositoryAnchorId'
        */
-      includesCost: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RolledValue'
+       *   display name: 'RollupDepth'
        */
-      rolledValue: $PropertyDef<'double', 'nullable', 'single'>;
+      rollupDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RollupId'
+       *   display name: 'TotalValue'
        */
-      rollupId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      totalValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,10 +263,16 @@ export interface ValueRollup extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValueComponent'
+       */
+      valueComponent: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.ValueRollup';
     status: 'ACTIVE';
-    titleProperty: 'rollupId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +282,7 @@ export const ValueRollup = {
   type: 'object',
   apiName: 'ValueRollup',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'rollupId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ValueRollup',

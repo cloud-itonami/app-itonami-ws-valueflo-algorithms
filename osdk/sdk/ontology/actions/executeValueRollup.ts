@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeValueRollup {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     computedAt: {
       displayName: 'ComputedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    costComponent: {
+      displayName: 'CostComponent';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,22 +35,16 @@ export namespace executeValueRollup {
       nullable: false;
       type: 'timestamp';
     };
-    depth: {
-      displayName: 'Depth';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    equationId: {
-      displayName: 'EquationId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -53,29 +59,29 @@ export namespace executeValueRollup {
       nullable: false;
       type: 'string';
     };
-    graphId: {
-      displayName: 'GraphId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    includesCost: {
-      displayName: 'IncludesCost';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    rolledValue: {
-      displayName: 'RolledValue';
+    rollupDepth: {
+      displayName: 'RollupDepth';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    totalValue: {
+      displayName: 'TotalValue';
       multiplicity: false;
       nullable: false;
       type: 'double';
-    };
-    rollupId: {
-      displayName: 'RollupId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,43 +95,53 @@ export namespace executeValueRollup {
       nullable: false;
       type: 'string';
     };
+    valueComponent: {
+      displayName: 'ValueComponent';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup.
+   * Rolls value contributions across the flow graph beyond cost-only aggregation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly costComponent: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly depth: ActionParam.PrimitiveType<'integer'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly equationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly includesCost: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rolledValue: ActionParam.PrimitiveType<'double'>;
+    readonly rollupDepth?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly rollupId: ActionParam.PrimitiveType<'string'>;
+    readonly totalValue: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly valueComponent: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup.
+     * Rolls value contributions across the flow graph beyond cost-only aggregation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeValueRollup.Params,
@@ -140,30 +156,32 @@ export namespace executeValueRollup {
 }
 
 /**
- * Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup.
+ * Rolls value contributions across the flow graph beyond cost-only aggregation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"double">} costComponent
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} depth
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [equationId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [graphId]
- * @param {ActionParam.PrimitiveType<"boolean">} includesCost
- * @param {ActionParam.PrimitiveType<"double">} rolledValue
- * @param {ActionParam.PrimitiveType<"string">} rollupId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [rollupDepth]
+ * @param {ActionParam.PrimitiveType<"double">} totalValue
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} valueComponent
  */
 export interface executeValueRollup extends ActionDefinition<executeValueRollup.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeValueRollup';
-    description: 'Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup.';
+    description: 'Rolls value contributions across the flow graph beyond cost-only aggregation.';
     displayName: 'Execute Value Rollup';
     modifiedEntities: {
       ValueRollup: {

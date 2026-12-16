@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-ws-valueflo-algorithms
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.valuefloalgorithms.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-ws-valueflo-algorithms")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6274)
+    (:md/sha256 "2d67e0a4dfc2b1ce928a3f7e1c3ab4bea4afc6d50ebac787b67fb0bc93635c77"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1185)
+    (:md/sha256 "27b1eda2f8c66e5df6e3fc66b5625c8cdcf3562a11e7e4d64a85ecefcc3b6eff"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "hermes/profiles/wiki-valueflow-crawl/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4961)
+    (:md/sha256 "90d2f511db5b7c5a3443f8de8e83728cf6056a808154bab0a72a964700deaf96"))
+
+)

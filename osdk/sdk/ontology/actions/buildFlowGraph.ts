@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace buildFlowGraph {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    builtAt: {
-      displayName: 'BuiltAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,6 +29,12 @@ export namespace buildFlowGraph {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,16 +47,16 @@ export namespace buildFlowGraph {
       nullable: false;
       type: 'string';
     };
-    graphId: {
-      displayName: 'GraphId';
+    graphName: {
+      displayName: 'GraphName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isAcyclic: {
-      displayName: 'IsAcyclic';
+    isCyclic: {
+      displayName: 'IsCyclic';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     linkCount: {
@@ -64,6 +70,18 @@ export namespace buildFlowGraph {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace buildFlowGraph {
   };
 
   /**
-   * Constructs a new directed flow graph from nodes and links, refusing cyclic recipes.
+   * Constructs a directed flow graph from node and link definitions, refusing cyclic configurations.
    */
   export interface Params {
-    readonly builtAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphId: ActionParam.PrimitiveType<'string'>;
+    readonly graphName: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAcyclic: ActionParam.PrimitiveType<'boolean'>;
+    readonly isCyclic?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly linkCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace buildFlowGraph {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Constructs a new directed flow graph from nodes and links, refusing cyclic recipes.
+     * Constructs a directed flow graph from node and link definitions, refusing cyclic configurations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: buildFlowGraph.Params,
@@ -124,28 +148,31 @@ export namespace buildFlowGraph {
 }
 
 /**
- * Constructs a new directed flow graph from nodes and links, refusing cyclic recipes.
+ * Constructs a directed flow graph from node and link definitions, refusing cyclic configurations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [builtAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} graphId
- * @param {ActionParam.PrimitiveType<"boolean">} isAcyclic
+ * @param {ActionParam.PrimitiveType<"string">} graphName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCyclic]
  * @param {ActionParam.PrimitiveType<"integer">} linkCount
  * @param {ActionParam.PrimitiveType<"integer">} nodeCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface buildFlowGraph extends ActionDefinition<buildFlowGraph.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'buildFlowGraph';
-    description: 'Constructs a new directed flow graph from nodes and links, refusing cyclic recipes.';
+    description: 'Constructs a directed flow graph from node and link definitions, refusing cyclic configurations.';
     displayName: 'Build Flow Graph';
     modifiedEntities: {
       FlowGraph: {

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TrackTrace } from './TrackTrace.js';
+import type { FlowGraph } from './FlowGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,23 @@ import type {
 export namespace CashFlow {
   export type PropertyKeys =
     | 'amount'
-    | 'cashFlowId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'direction'
+    | 'currencyCode'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'flowDirection'
     | 'governanceStatus'
-    | 'isSettled'
-    | 'occurredAt'
-    | 'traceId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'settledAt'
+    | 'sourceNodeId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tracedResource: $SingleLinkAccessor<TrackTrace>;
+    readonly sourceGraphs: FlowGraph.ObjectSet;
   }
 
   export interface Props {
@@ -44,9 +47,9 @@ export namespace CashFlow {
     /**
      *   property status: active
      *
-     *   display name: 'CashFlowId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cashFlowId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +59,9 @@ export namespace CashFlow {
     /**
      *   property status: active
      *
-     *   display name: 'Direction'
+     *   display name: 'CurrencyCode'
      */
-    readonly direction: $PropType['string'] | undefined;
+    readonly currencyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +71,21 @@ export namespace CashFlow {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FlowDirection'
+     */
+    readonly flowDirection: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,27 @@ export namespace CashFlow {
     /**
      *   property status: active
      *
-     *   display name: 'IsSettled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSettled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TraceId'
+     *   display name: 'SettledAt'
      */
-    readonly traceId: $PropType['string'] | undefined;
+    readonly settledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceNodeId'
+     */
+    readonly sourceNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface CashFlow extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CashFlow';
-  primaryKeyApiName: 'cashFlowId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CashFlow.ObjectSet;
     props: CashFlow.Props;
     linksType: CashFlow.Links;
     strictProps: CashFlow.StrictProps;
-    requiredProps: 'cashFlowId';
+    requiredProps: 'entityId';
     apiName: 'CashFlow';
-    description: 'A temporal representation of monetary flows through the value network, used for economic evidence and backfill operations.';
+    description: 'A monetary flow record within the value network, capturing cash movement between nodes with temporal ordering.';
     displayName: 'Cash Flow';
     icon: {
       type: 'blueprint';
@@ -146,16 +167,16 @@ export interface CashFlow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tracedResource: $ObjectMetadata.Link<TrackTrace, false>;
+      sourceGraphs: $ObjectMetadata.Link<FlowGraph, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cashFlowId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -167,9 +188,9 @@ export interface CashFlow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CashFlowId'
+       *   display name: 'CanonicalTargetId'
        */
-      cashFlowId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +200,9 @@ export interface CashFlow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Direction'
+       *   display name: 'CurrencyCode'
        */
-      direction: $PropertyDef<'string', 'nullable', 'single'>;
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +212,21 @@ export interface CashFlow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FlowDirection'
+       */
+      flowDirection: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,27 @@ export interface CashFlow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSettled'
+       *   display name: 'OntologyVerificationState'
        */
-      isSettled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TraceId'
+       *   display name: 'SettledAt'
        */
-      traceId: $PropertyDef<'string', 'nullable', 'single'>;
+      settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceNodeId'
+       */
+      sourceNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface CashFlow extends $ObjectTypeDefinition {
     };
     rid: 'ri.CashFlow';
     status: 'ACTIVE';
-    titleProperty: 'cashFlowId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const CashFlow = {
   type: 'object',
   apiName: 'CashFlow',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cashFlowId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CashFlow',
