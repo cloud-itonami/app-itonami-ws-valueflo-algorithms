@@ -2,7 +2,7 @@
   "actionTypes": {
     "build-flow-graph": {
       "apiName": "build-flow-graph",
-      "description": "Constructs a new directed flow graph from nodes and links, refusing cyclic recipes.",
+      "description": "Constructs a directed flow graph from node and link definitions, refusing cyclic configurations.",
       "displayName": "Build Flow Graph",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "builtAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BuiltAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -35,6 +35,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,22 +109,22 @@
             }
           }
         },
-        "graphId": {
+        "graphName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GraphId",
+          "displayName": "GraphName",
           "required": true,
           "typeClasses": []
         },
-        "isAcyclic": {
+        "isCyclic": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAcyclic",
-          "required": true,
+          "displayName": "IsCyclic",
+          "required": false,
           "typeClasses": []
         },
         "linkCount": {
@@ -134,6 +143,24 @@
           "description": "",
           "displayName": "NodeCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "compute-critical-path": {
       "apiName": "compute-critical-path",
-      "description": "Schedules the longest path through a process network to determine minimum duration.",
+      "description": "Schedules a process network and identifies the critical path through the flow graph.",
       "displayName": "Compute Critical Path",
       "operations": [
         {
@@ -169,21 +196,12 @@
         }
       ],
       "parameters": {
-        "activityCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActivityCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "computedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ComputedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -196,12 +214,30 @@
           "required": true,
           "typeClasses": []
         },
+        "earliestStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EarliestStart",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -267,31 +303,49 @@
             }
           }
         },
-        "graphId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GraphId",
-          "required": false,
-          "typeClasses": []
-        },
-        "hasSlack": {
+        "isScheduleCritical": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasSlack",
-          "required": true,
+          "displayName": "IsScheduleCritical",
+          "required": false,
           "typeClasses": []
         },
-        "pathId": {
+        "latestFinish": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LatestFinish",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PathId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pathLength": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PathLength",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalDuration": {
@@ -327,7 +381,7 @@
     },
     "evaluate-value-equation": {
       "apiName": "evaluate-value-equation",
-      "description": "Evaluates a value equation over the flow graph to recognise economic contribution.",
+      "description": "Evaluates a value equation against the flow graph to determine contribution value.",
       "displayName": "Evaluate Value Equation",
       "operations": [
         {
@@ -336,22 +390,13 @@
         }
       ],
       "parameters": {
-        "computedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComputedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "contributionWeight": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ContributionWeight",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -372,13 +417,31 @@
           "required": true,
           "typeClasses": []
         },
-        "equationId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EquationId",
+          "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "equationExpression": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EquationExpression",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -407,15 +470,6 @@
               }
             }
           }
-        },
-        "expression": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Expression",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -452,12 +506,30 @@
             }
           }
         },
-        "graphId": {
+        "isSatisfied": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSatisfied",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GraphId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -468,6 +540,15 @@
           "description": "",
           "displayName": "ResultValue",
           "required": true,
+          "typeClasses": []
+        },
+        "tolerance": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Tolerance",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +575,7 @@
     },
     "execute-value-rollup": {
       "apiName": "execute-value-rollup",
-      "description": "Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup.",
+      "description": "Rolls value contributions across the flow graph beyond cost-only aggregation.",
       "displayName": "Execute Value Rollup",
       "operations": [
         {
@@ -503,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "computedAt": {
           "dataType": {
             "type": "timestamp"
@@ -512,21 +602,21 @@
           "required": false,
           "typeClasses": []
         },
+        "costComponent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CostComponent",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "depth": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Depth",
           "required": true,
           "typeClasses": []
         },
@@ -539,13 +629,13 @@
           "required": true,
           "typeClasses": []
         },
-        "equationId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EquationId",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -610,39 +700,39 @@
             }
           }
         },
-        "graphId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GraphId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "includesCost": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IncludesCost",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "rolledValue": {
+        "rollupDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RollupDepth",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalValue": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RolledValue",
-          "required": true,
-          "typeClasses": []
-        },
-        "rollupId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RollupId",
+          "displayName": "TotalValue",
           "required": true,
           "typeClasses": []
         },
@@ -663,6 +753,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "valueComponent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ValueComponent",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.execute-value-rollup",
@@ -670,7 +769,7 @@
     },
     "record-cash-flow": {
       "apiName": "record-cash-flow",
-      "description": "Records a monetary flow event in the value network for economic evidence and backfill.",
+      "description": "Records a monetary cash flow event within the value network graph.",
       "displayName": "Record Cash Flow",
       "operations": [
         {
@@ -688,13 +787,13 @@
           "required": true,
           "typeClasses": []
         },
-        "cashFlowId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CashFlowId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -706,12 +805,12 @@
           "required": true,
           "typeClasses": []
         },
-        "direction": {
+        "currencyCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Direction",
+          "displayName": "CurrencyCode",
           "required": true,
           "typeClasses": []
         },
@@ -721,6 +820,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -750,6 +858,15 @@
               }
             }
           }
+        },
+        "flowDirection": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlowDirection",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -786,30 +903,39 @@
             }
           }
         },
-        "isSettled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSettled",
-          "required": true,
-          "typeClasses": []
-        },
-        "occurredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "OccurredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "traceId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TraceId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "settledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SettledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceNodeId",
           "required": false,
           "typeClasses": []
         },
@@ -837,8 +963,8 @@
     },
     "resolve-track-trace": {
       "apiName": "resolve-track-trace",
-      "description": "Resolves resource lineage across the value network, extending artefact lineage to full provenance.",
-      "displayName": "Resolve Track and Trace",
+      "description": "Resolves a track trace through the flow graph from origin to destination node.",
+      "displayName": "Resolve Track Trace",
       "operations": [
         {
           "objectTypeApiName": "TrackTrace",
@@ -846,6 +972,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -855,12 +990,30 @@
           "required": true,
           "typeClasses": []
         },
+        "destinationNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DestinationNodeId",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -926,39 +1079,48 @@
             }
           }
         },
-        "hopCount": {
+        "isComplete": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginNodeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "traceDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "HopCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceResource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceResource",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetResource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetResource",
-          "required": true,
-          "typeClasses": []
-        },
-        "traceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TraceId",
+          "displayName": "TraceDepth",
           "required": true,
           "typeClasses": []
         },
@@ -996,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ws-valueflo-algorithms under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CashFlow": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,12 +1269,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "tracedResource",
-          "cardinality": "ONE",
-          "displayName": "tracedResource",
-          "foreignKeyPropertyApiName": "traceId",
-          "linkTypeRid": "ri.TrackTrace.trace-follows-cash-flow.CashFlow",
-          "objectTypeApiName": "TrackTrace",
+          "apiName": "sourceGraphs",
+          "cardinality": "MANY",
+          "displayName": "sourceGraphs",
+          "linkTypeRid": "ri.CashFlow.settles-cash-flow.FlowGraph",
+          "objectTypeApiName": "FlowGraph",
           "status": "ACTIVE"
         }
       ],
@@ -1128,7 +1281,7 @@
         "aliases": [],
         "apiName": "CashFlow",
         "datasources": [],
-        "description": "A temporal representation of monetary flows through the value network, used for economic evidence and backfill operations.",
+        "description": "A monetary flow record within the value network, capturing cash movement between nodes with temporal ordering.",
         "displayName": "Cash Flow",
         "icon": {
           "color": "#2D72D2",
@@ -1136,7 +1289,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cashFlowId",
+        "primaryKey": "entityId",
         "properties": {
           "amount": {
             "dataType": {
@@ -1150,12 +1303,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cashFlowId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CashFlowId",
-            "rid": "ri.CashFlow.cashFlowId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CashFlow.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1174,12 +1327,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "direction": {
+          "currencyCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Direction",
-            "rid": "ri.CashFlow.direction",
+            "displayName": "CurrencyCode",
+            "rid": "ri.CashFlow.currencyCode",
             "status": {
               "type": "active"
             },
@@ -1198,12 +1351,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CashFlow.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.CashFlow.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowDirection": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlowDirection",
+            "rid": "ri.CashFlow.flowDirection",
             "status": {
               "type": "active"
             },
@@ -1222,36 +1399,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSettled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSettled",
-            "rid": "ri.CashFlow.isSettled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "occurredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "OccurredAt",
-            "rid": "ri.CashFlow.occurredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "traceId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TraceId",
-            "rid": "ri.CashFlow.traceId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CashFlow.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CashFlow.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SettledAt",
+            "rid": "ri.CashFlow.settledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceNodeId",
+            "rid": "ri.CashFlow.sourceNodeId",
             "status": {
               "type": "active"
             },
@@ -1285,14 +1474,14 @@
         },
         "rid": "ri.CashFlow",
         "status": "ACTIVE",
-        "titleProperty": "cashFlowId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CriticalPath": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1304,8 +1493,8 @@
           "apiName": "containingGraph",
           "cardinality": "ONE",
           "displayName": "containingGraph",
-          "foreignKeyPropertyApiName": "graphId",
-          "linkTypeRid": "ri.FlowGraph.graph-contains-node.CriticalPath",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FlowGraph.contains-node.CriticalPath",
           "objectTypeApiName": "FlowGraph",
           "status": "ACTIVE"
         }
@@ -1314,7 +1503,7 @@
         "aliases": [],
         "apiName": "CriticalPath",
         "datasources": [],
-        "description": "The longest path through a process network that determines minimum project duration; previously no algorithm scheduled process networks.",
+        "description": "The longest path through a process network, identifying the sequence of tasks that determines minimum project duration.",
         "displayName": "Critical Path",
         "icon": {
           "color": "#2D72D2",
@@ -1322,26 +1511,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "pathId",
+        "primaryKey": "entityId",
         "properties": {
-          "activityCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActivityCount",
-            "rid": "ri.CriticalPath.activityCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "computedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ComputedAt",
-            "rid": "ri.CriticalPath.computedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CriticalPath.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1360,12 +1537,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "earliestStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EarliestStart",
+            "rid": "ri.CriticalPath.earliestStart",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CriticalPath.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CriticalPath.entityId",
             "status": {
               "type": "active"
             },
@@ -1396,36 +1597,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GraphId",
-            "rid": "ri.CriticalPath.graphId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hasSlack": {
+          "isScheduleCritical": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasSlack",
-            "rid": "ri.CriticalPath.hasSlack",
+            "displayName": "IsScheduleCritical",
+            "rid": "ri.CriticalPath.isScheduleCritical",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pathId": {
+          "latestFinish": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LatestFinish",
+            "rid": "ri.CriticalPath.latestFinish",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PathId",
-            "rid": "ri.CriticalPath.pathId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CriticalPath.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pathLength": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PathLength",
+            "rid": "ri.CriticalPath.pathLength",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CriticalPath.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1471,14 +1696,14 @@
         },
         "rid": "ri.CriticalPath",
         "status": "ACTIVE",
-        "titleProperty": "pathId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FlowGraph": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1490,24 +1715,62 @@
           "apiName": "criticalPaths",
           "cardinality": "MANY",
           "displayName": "criticalPaths",
-          "linkTypeRid": "ri.FlowGraph.graph-contains-node.CriticalPath",
+          "linkTypeRid": "ri.FlowGraph.contains-node.CriticalPath",
           "objectTypeApiName": "CriticalPath",
           "status": "ACTIVE"
         },
         {
-          "apiName": "valueEquations",
-          "cardinality": "MANY",
-          "displayName": "valueEquations",
-          "linkTypeRid": "ri.FlowGraph.graph-feeds-equation.ValueEquation",
+          "apiName": "rollupRecords",
+          "cardinality": "ONE",
+          "displayName": "rollupRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ValueRollup.rolls-up-to.FlowGraph",
+          "objectTypeApiName": "ValueRollup",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "equationRecords",
+          "cardinality": "ONE",
+          "displayName": "equationRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ValueEquation.evaluates-equation.FlowGraph",
           "objectTypeApiName": "ValueEquation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "valueRollups",
-          "cardinality": "MANY",
-          "displayName": "valueRollups",
-          "linkTypeRid": "ri.FlowGraph.rollup-derives-from-graph.ValueRollup",
-          "objectTypeApiName": "ValueRollup",
+          "apiName": "traceRecords",
+          "cardinality": "ONE",
+          "displayName": "traceRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TrackTrace.traces-from.FlowGraph",
+          "objectTypeApiName": "TrackTrace",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "cashFlowRecords",
+          "cardinality": "ONE",
+          "displayName": "cashFlowRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CashFlow.settles-cash-flow.FlowGraph",
+          "objectTypeApiName": "CashFlow",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.valueflo-algorithms-to-repository-anchor.FlowGraph",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.valueflo-algorithms-to-canonical-parent.FlowGraph",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1515,7 +1778,7 @@
         "aliases": [],
         "apiName": "FlowGraph",
         "datasources": [],
-        "description": "A directed graph composed of nodes and links that serves as the shared substrate for all valueflow algorithms; cyclic recipes are refused here.",
+        "description": "A directed graph composed of nodes and links that serves as the shared substrate for all value-flow algorithms.",
         "displayName": "Flow Graph",
         "icon": {
           "color": "#2D72D2",
@@ -1523,14 +1786,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "graphId",
+        "primaryKey": "entityId",
         "properties": {
-          "builtAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BuiltAt",
-            "rid": "ri.FlowGraph.builtAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlowGraph.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1561,6 +1824,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FlowGraph.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1585,24 +1860,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphId": {
+          "graphName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GraphId",
-            "rid": "ri.FlowGraph.graphId",
+            "displayName": "GraphName",
+            "rid": "ri.FlowGraph.graphName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcyclic": {
+          "isCyclic": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAcyclic",
-            "rid": "ri.FlowGraph.isAcyclic",
+            "displayName": "IsCyclic",
+            "rid": "ri.FlowGraph.isCyclic",
             "status": {
               "type": "active"
             },
@@ -1627,6 +1902,30 @@
             },
             "displayName": "NodeCount",
             "rid": "ri.FlowGraph.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlowGraph.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlowGraph.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1660,14 +1959,14 @@
         },
         "rid": "ri.FlowGraph",
         "status": "ACTIVE",
-        "titleProperty": "graphId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TrackTrace": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1676,11 +1975,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "cashFlows",
+          "apiName": "sourceGraphs",
           "cardinality": "MANY",
-          "displayName": "cashFlows",
-          "linkTypeRid": "ri.TrackTrace.trace-follows-cash-flow.CashFlow",
-          "objectTypeApiName": "CashFlow",
+          "displayName": "sourceGraphs",
+          "linkTypeRid": "ri.TrackTrace.traces-from.FlowGraph",
+          "objectTypeApiName": "FlowGraph",
           "status": "ACTIVE"
         }
       ],
@@ -1688,16 +1987,28 @@
         "aliases": [],
         "apiName": "TrackTrace",
         "datasources": [],
-        "description": "Resource lineage tracking that extends artefact lineage to full resource provenance across the value network.",
-        "displayName": "Track and Trace",
+        "description": "A traceable record of value movement through the flow graph, enabling end-to-end provenance from origin to destination.",
+        "displayName": "Track Trace",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "traceId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TrackTrace.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1710,12 +2021,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "destinationNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationNodeId",
+            "rid": "ri.TrackTrace.destinationNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TrackTrace.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TrackTrace.entityId",
             "status": {
               "type": "active"
             },
@@ -1746,48 +2081,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hopCount": {
+          "isComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsComplete",
+            "rid": "ri.TrackTrace.isComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TrackTrace.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginNodeId",
+            "rid": "ri.TrackTrace.originNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TrackTrace.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "traceDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "HopCount",
-            "rid": "ri.TrackTrace.hopCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceResource": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceResource",
-            "rid": "ri.TrackTrace.sourceResource",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetResource": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetResource",
-            "rid": "ri.TrackTrace.targetResource",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "traceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TraceId",
-            "rid": "ri.TrackTrace.traceId",
+            "displayName": "TraceDepth",
+            "rid": "ri.TrackTrace.traceDepth",
             "status": {
               "type": "active"
             },
@@ -1833,14 +2180,14 @@
         },
         "rid": "ri.TrackTrace",
         "status": "ACTIVE",
-        "titleProperty": "traceId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ValueEquation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1849,20 +2196,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceGraph",
-          "cardinality": "ONE",
-          "displayName": "sourceGraph",
-          "foreignKeyPropertyApiName": "graphId",
-          "linkTypeRid": "ri.FlowGraph.graph-feeds-equation.ValueEquation",
-          "objectTypeApiName": "FlowGraph",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "valueRollups",
+          "apiName": "sourceGraphs",
           "cardinality": "MANY",
-          "displayName": "valueRollups",
-          "linkTypeRid": "ri.ValueEquation.equation-influences-rollup.ValueRollup",
-          "objectTypeApiName": "ValueRollup",
+          "displayName": "sourceGraphs",
+          "linkTypeRid": "ri.ValueEquation.evaluates-equation.FlowGraph",
+          "objectTypeApiName": "FlowGraph",
           "status": "ACTIVE"
         }
       ],
@@ -1870,7 +2208,7 @@
         "aliases": [],
         "apiName": "ValueEquation",
         "datasources": [],
-        "description": "A mathematical expression that recognises economic contribution across a value network, distinct from credit-based mechanisms.",
+        "description": "A mathematical equation expressing the value of a contribution within the value network, recognising contribution by equation rather than by credit mechanism.",
         "displayName": "Value Equation",
         "icon": {
           "color": "#2D72D2",
@@ -1878,26 +2216,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "equationId",
+        "primaryKey": "entityId",
         "properties": {
-          "computedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ComputedAt",
-            "rid": "ri.ValueEquation.computedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contributionWeight": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ContributionWeight",
-            "rid": "ri.ValueEquation.contributionWeight",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ValueEquation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1928,12 +2254,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "equationId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EquationId",
-            "rid": "ri.ValueEquation.equationId",
+            "displayName": "EntityId",
+            "rid": "ri.ValueEquation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "equationExpression": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EquationExpression",
+            "rid": "ri.ValueEquation.equationExpression",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.ValueEquation.evaluatedAt",
             "status": {
               "type": "active"
             },
@@ -1952,18 +2302,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expression": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Expression",
-            "rid": "ri.ValueEquation.expression",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1976,12 +2314,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphId": {
+          "isSatisfied": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSatisfied",
+            "rid": "ri.ValueEquation.isSatisfied",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GraphId",
-            "rid": "ri.ValueEquation.graphId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ValueEquation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ValueEquation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1994,6 +2356,18 @@
             },
             "displayName": "ResultValue",
             "rid": "ri.ValueEquation.resultValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tolerance": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Tolerance",
+            "rid": "ri.ValueEquation.tolerance",
             "status": {
               "type": "active"
             },
@@ -2027,14 +2401,14 @@
         },
         "rid": "ri.ValueEquation",
         "status": "ACTIVE",
-        "titleProperty": "equationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ValueRollup": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2043,21 +2417,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceGraph",
-          "cardinality": "ONE",
-          "displayName": "sourceGraph",
-          "foreignKeyPropertyApiName": "graphId",
-          "linkTypeRid": "ri.FlowGraph.rollup-derives-from-graph.ValueRollup",
+          "apiName": "sourceGraphs",
+          "cardinality": "MANY",
+          "displayName": "sourceGraphs",
+          "linkTypeRid": "ri.ValueRollup.rolls-up-to.FlowGraph",
           "objectTypeApiName": "FlowGraph",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "contributingEquation",
-          "cardinality": "ONE",
-          "displayName": "contributingEquation",
-          "foreignKeyPropertyApiName": "equationId",
-          "linkTypeRid": "ri.ValueEquation.equation-influences-rollup.ValueRollup",
-          "objectTypeApiName": "ValueEquation",
           "status": "ACTIVE"
         }
       ],
@@ -2065,7 +2429,7 @@
         "aliases": [],
         "apiName": "ValueRollup",
         "datasources": [],
-        "description": "An aggregation that rolls economic value (not merely cost) upward through a bill-of-materials or resource hierarchy.",
+        "description": "Aggregated value computation that rolls value contributions across the flow graph, extending beyond cost-only rollup.",
         "displayName": "Value Rollup",
         "icon": {
           "color": "#2D72D2",
@@ -2073,14 +2437,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "rollupId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ValueRollup.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "computedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "ComputedAt",
             "rid": "ri.ValueRollup.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "costComponent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CostComponent",
+            "rid": "ri.ValueRollup.costComponent",
             "status": {
               "type": "active"
             },
@@ -2099,18 +2487,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "depth": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Depth",
-            "rid": "ri.ValueRollup.depth",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -2123,12 +2499,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "equationId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EquationId",
-            "rid": "ri.ValueRollup.equationId",
+            "displayName": "EntityId",
+            "rid": "ri.ValueRollup.entityId",
             "status": {
               "type": "active"
             },
@@ -2159,48 +2535,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GraphId",
-            "rid": "ri.ValueRollup.graphId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ValueRollup.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "includesCost": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IncludesCost",
-            "rid": "ri.ValueRollup.includesCost",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ValueRollup.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rolledValue": {
+          "rollupDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RollupDepth",
+            "rid": "ri.ValueRollup.rollupDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalValue": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RolledValue",
-            "rid": "ri.ValueRollup.rolledValue",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rollupId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RollupId",
-            "rid": "ri.ValueRollup.rollupId",
+            "displayName": "TotalValue",
+            "rid": "ri.ValueRollup.totalValue",
             "status": {
               "type": "active"
             },
@@ -2230,61 +2606,195 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "valueComponent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ValueComponent",
+            "rid": "ri.ValueRollup.valueComponent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ValueRollup",
         "status": "ACTIVE",
-        "titleProperty": "rollupId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "valuefloAlgorithmsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "valuefloAlgorithmsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.valueflo-algorithms-to-repository-anchor.FlowGraph",
+          "objectTypeApiName": "FlowGraph",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "valuefloAlgorithmsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "valuefloAlgorithmsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.valueflo-algorithms-to-canonical-parent.FlowGraph",
+          "objectTypeApiName": "FlowGraph",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiWsValuefloAlgorithms",
-    "description": "Ontology for directed-graph value-flow algorithms including critical path, value rollup, dependent demand, track-and-trace, and cash flow analysis over economic resource networks.",
+    "description": "Ontology for directed-graph value-flow algorithms including critical path, value rollup, value equation, track trace, and cash flow computation across value networks.",
     "displayName": "Valueflows Network Algorithms",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ws-valueflo-algorithms-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

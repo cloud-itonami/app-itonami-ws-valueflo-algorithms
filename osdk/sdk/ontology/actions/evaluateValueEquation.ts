@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateValueEquation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    computedAt: {
-      displayName: 'ComputedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    contributionWeight: {
-      displayName: 'ContributionWeight';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,20 +29,26 @@ export namespace evaluateValueEquation {
       nullable: false;
       type: 'boolean';
     };
-    equationId: {
-      displayName: 'EquationId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    equationExpression: {
+      displayName: 'EquationExpression';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    evaluatedAt: {
+      displayName: 'EvaluatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    expression: {
-      displayName: 'Expression';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,8 +59,20 @@ export namespace evaluateValueEquation {
       nullable: false;
       type: 'string';
     };
-    graphId: {
-      displayName: 'GraphId';
+    isSatisfied: {
+      displayName: 'IsSatisfied';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -69,6 +81,12 @@ export namespace evaluateValueEquation {
       displayName: 'ResultValue';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    tolerance: {
+      displayName: 'Tolerance';
+      multiplicity: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -86,28 +104,34 @@ export namespace evaluateValueEquation {
   };
 
   /**
-   * Evaluates a value equation over the flow graph to recognise economic contribution.
+   * Evaluates a value equation against the flow graph to determine contribution value.
    */
   export interface Params {
-    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly contributionWeight: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly equationId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly equationExpression: ActionParam.PrimitiveType<'string'>;
+
+    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expression: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isSatisfied: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resultValue: ActionParam.PrimitiveType<'double'>;
+
+    readonly tolerance?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace evaluateValueEquation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluates a value equation over the flow graph to recognise economic contribution.
+     * Evaluates a value equation against the flow graph to determine contribution value.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateValueEquation.Params,
@@ -132,29 +156,32 @@ export namespace evaluateValueEquation {
 }
 
 /**
- * Evaluates a value equation over the flow graph to recognise economic contribution.
+ * Evaluates a value equation against the flow graph to determine contribution value.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
- * @param {ActionParam.PrimitiveType<"double">} contributionWeight
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} equationId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} equationExpression
+ * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} expression
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [graphId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isSatisfied
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} resultValue
+ * @param {ActionParam.PrimitiveType<"double">} [tolerance]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateValueEquation extends ActionDefinition<evaluateValueEquation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateValueEquation';
-    description: 'Evaluates a value equation over the flow graph to recognise economic contribution.';
+    description: 'Evaluates a value equation against the flow graph to determine contribution value.';
     displayName: 'Evaluate Value Equation';
     modifiedEntities: {
       ValueEquation: {

@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.valuefloalgorithms" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiWsValuefloAlgorithms" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Valueflows Network Algorithms" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for directed-graph value-flow algorithms including critical path, value rollup, dependent demand, track-and-trace, and cash flow analysis over economic resource networks." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for directed-graph value-flow algorithms including critical path, value rollup, value equation, track trace, and cash flow computation across value networks." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "valuefloAlgorithmsToRepositoryAnchor",
+    "fromObject": "FlowGraph",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "valuefloAlgorithmsToCanonicalParent",
+    "fromObject": "FlowGraph",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/valueflo-algorithms-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,37 +39,37 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FlowGraph": "graphId",
-  "ValueEquation": "equationId",
-  "CriticalPath": "pathId",
-  "ValueRollup": "rollupId",
-  "TrackTrace": "traceId",
-  "CashFlow": "cashFlowId"
+  "FlowGraph": "entityId",
+  "CriticalPath": "entityId",
+  "ValueRollup": "entityId",
+  "ValueEquation": "entityId",
+  "TrackTrace": "entityId",
+  "CashFlow": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "build-flow-graph": {
     "objectType": "FlowGraph",
-    "primaryKey": "graphId"
+    "primaryKey": "entityId"
   },
   "compute-critical-path": {
     "objectType": "CriticalPath",
-    "primaryKey": "pathId"
+    "primaryKey": "entityId"
   },
   "evaluate-value-equation": {
     "objectType": "ValueEquation",
-    "primaryKey": "equationId"
+    "primaryKey": "entityId"
   },
   "execute-value-rollup": {
     "objectType": "ValueRollup",
-    "primaryKey": "rollupId"
-  },
-  "resolve-track-trace": {
-    "objectType": "TrackTrace",
-    "primaryKey": "traceId"
+    "primaryKey": "entityId"
   },
   "record-cash-flow": {
     "objectType": "CashFlow",
-    "primaryKey": "cashFlowId"
+    "primaryKey": "entityId"
+  },
+  "resolve-track-trace": {
+    "objectType": "TrackTrace",
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

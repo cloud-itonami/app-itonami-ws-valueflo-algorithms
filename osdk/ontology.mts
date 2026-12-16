@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ws-valueflo-algorithms under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,44 +128,23 @@ export const objFlowGraph = defineObject({
   apiName: "FlowGraph",
   displayName: "Flow Graph",
   pluralDisplayName: "Flow Graphs",
-  description: "A directed graph composed of nodes and links that serves as the shared substrate for all valueflow algorithms; cyclic recipes are refused here.",
-  primaryKeyPropertyApiName: "graphId",
-  titlePropertyApiName: "graphId",
+  description: "A directed graph composed of nodes and links that serves as the shared substrate for all value-flow algorithms.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    graphId: str(),
+    entityId: str(),
+    graphName: str(),
     nodeCount: int(),
     linkCount: int(),
-    isAcyclic: bool(),
-    builtAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objValueEquation = defineObject({
-  apiName: "ValueEquation",
-  displayName: "Value Equation",
-  pluralDisplayName: "Value Equations",
-  description: "A mathematical expression that recognises economic contribution across a value network, distinct from credit-based mechanisms.",
-  primaryKeyPropertyApiName: "equationId",
-  titlePropertyApiName: "equationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    equationId: str(),
-    expression: str(),
-    resultValue: dbl(),
-    contributionWeight: dbl(),
-    computedAt: ts(),
-    graphId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCyclic: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,21 +154,24 @@ export const objCriticalPath = defineObject({
   apiName: "CriticalPath",
   displayName: "Critical Path",
   pluralDisplayName: "Critical Paths",
-  description: "The longest path through a process network that determines minimum project duration; previously no algorithm scheduled process networks.",
-  primaryKeyPropertyApiName: "pathId",
-  titlePropertyApiName: "pathId",
+  description: "The longest path through a process network, identifying the sequence of tasks that determines minimum project duration.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    pathId: str(),
+    entityId: str(),
+    pathLength: int(),
     totalDuration: dbl(),
-    activityCount: int(),
-    hasSlack: bool(),
-    computedAt: ts(),
-    graphId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    earliestStart: ts(),
+    latestFinish: ts(),
+    isScheduleCritical: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,22 +181,51 @@ export const objValueRollup = defineObject({
   apiName: "ValueRollup",
   displayName: "Value Rollup",
   pluralDisplayName: "Value Rollups",
-  description: "An aggregation that rolls economic value (not merely cost) upward through a bill-of-materials or resource hierarchy.",
-  primaryKeyPropertyApiName: "rollupId",
-  titlePropertyApiName: "rollupId",
+  description: "Aggregated value computation that rolls value contributions across the flow graph, extending beyond cost-only rollup.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    rollupId: str(),
-    rolledValue: dbl(),
-    depth: int(),
-    includesCost: bool(),
+    entityId: str(),
+    totalValue: dbl(),
+    costComponent: dbl(),
+    valueComponent: dbl(),
+    rollupDepth: int(),
     computedAt: ts(),
-    graphId: str(),
-    equationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objValueEquation = defineObject({
+  apiName: "ValueEquation",
+  displayName: "Value Equation",
+  pluralDisplayName: "Value Equations",
+  description: "A mathematical equation expressing the value of a contribution within the value network, recognising contribution by equation rather than by credit mechanism.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    equationExpression: str(),
+    resultValue: dbl(),
+    isSatisfied: bool(),
+    tolerance: dbl(),
+    evaluatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,22 +233,26 @@ export const objValueRollup = defineObject({
 
 export const objTrackTrace = defineObject({
   apiName: "TrackTrace",
-  displayName: "Track and Trace",
-  pluralDisplayName: "Track and Traces",
-  description: "Resource lineage tracking that extends artefact lineage to full resource provenance across the value network.",
-  primaryKeyPropertyApiName: "traceId",
-  titlePropertyApiName: "traceId",
+  displayName: "Track Trace",
+  pluralDisplayName: "Track Traces",
+  description: "A traceable record of value movement through the flow graph, enabling end-to-end provenance from origin to destination.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    traceId: str(),
-    sourceResource: str(),
-    targetResource: str(),
-    hopCount: int(),
+    entityId: str(),
+    originNodeId: str(),
+    destinationNodeId: str(),
+    traceDepth: int(),
+    isComplete: bool(),
     tracedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,28 +262,31 @@ export const objCashFlow = defineObject({
   apiName: "CashFlow",
   displayName: "Cash Flow",
   pluralDisplayName: "Cash Flows",
-  description: "A temporal representation of monetary flows through the value network, used for economic evidence and backfill operations.",
-  primaryKeyPropertyApiName: "cashFlowId",
-  titlePropertyApiName: "cashFlowId",
+  description: "A monetary flow record within the value network, capturing cash movement between nodes with temporal ordering.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cashFlowId: str(),
+    entityId: str(),
     amount: dbl(),
-    direction: str(),
-    isSettled: bool(),
-    occurredAt: ts(),
-    traceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    currencyCode: str(),
+    flowDirection: str(),
+    sourceNodeId: str(),
+    settledAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGraphContainsNode = defineLink({
-  apiName: "graphContainsNode",
+export const linkContainsNode = defineLink({
+  apiName: "containsNode",
   one: {
     object: objFlowGraph,
     metadata: {
@@ -243,112 +305,158 @@ export const linkGraphContainsNode = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "graphId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkGraphFeedsEquation = defineLink({
-  apiName: "graphFeedsEquation",
+export const linkRollsUpTo = defineLink({
+  apiName: "rollsUpTo",
   one: {
-    object: objFlowGraph,
-    metadata: {
-      apiName: "valueEquations",
-      displayName: "valueEquations",
-      pluralDisplayName: "valueEquations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objValueEquation,
-    metadata: {
-      apiName: "sourceGraph",
-      displayName: "sourceGraph",
-      pluralDisplayName: "sourceGraph",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "graphId",
-});
-
-export const linkRollupDerivesFromGraph = defineLink({
-  apiName: "rollupDerivesFromGraph",
-  one: {
-    object: objFlowGraph,
-    metadata: {
-      apiName: "valueRollups",
-      displayName: "valueRollups",
-      pluralDisplayName: "valueRollups",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objValueRollup,
     metadata: {
-      apiName: "sourceGraph",
-      displayName: "sourceGraph",
-      pluralDisplayName: "sourceGraph",
+      apiName: "sourceGraphs",
+      displayName: "sourceGraphs",
+      pluralDisplayName: "sourceGraphs",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "graphId",
+  toMany: {
+    object: objFlowGraph,
+    metadata: {
+      apiName: "rollupRecords",
+      displayName: "rollupRecords",
+      pluralDisplayName: "rollupRecords",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkTraceFollowsCashFlow = defineLink({
-  apiName: "traceFollowsCashFlow",
+export const linkEvaluatesEquation = defineLink({
+  apiName: "evaluatesEquation",
+  one: {
+    object: objValueEquation,
+    metadata: {
+      apiName: "sourceGraphs",
+      displayName: "sourceGraphs",
+      pluralDisplayName: "sourceGraphs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlowGraph,
+    metadata: {
+      apiName: "equationRecords",
+      displayName: "equationRecords",
+      pluralDisplayName: "equationRecords",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTracesFrom = defineLink({
+  apiName: "tracesFrom",
   one: {
     object: objTrackTrace,
     metadata: {
-      apiName: "cashFlows",
-      displayName: "cashFlows",
-      pluralDisplayName: "cashFlows",
+      apiName: "sourceGraphs",
+      displayName: "sourceGraphs",
+      pluralDisplayName: "sourceGraphs",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCashFlow,
+    object: objFlowGraph,
     metadata: {
-      apiName: "tracedResource",
-      displayName: "tracedResource",
-      pluralDisplayName: "tracedResource",
+      apiName: "traceRecords",
+      displayName: "traceRecords",
+      pluralDisplayName: "traceRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "traceId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkEquationInfluencesRollup = defineLink({
-  apiName: "equationInfluencesRollup",
+export const linkSettlesCashFlow = defineLink({
+  apiName: "settlesCashFlow",
   one: {
-    object: objValueEquation,
+    object: objCashFlow,
     metadata: {
-      apiName: "valueRollups",
-      displayName: "valueRollups",
-      pluralDisplayName: "valueRollups",
+      apiName: "sourceGraphs",
+      displayName: "sourceGraphs",
+      pluralDisplayName: "sourceGraphs",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objValueRollup,
+    object: objFlowGraph,
     metadata: {
-      apiName: "contributingEquation",
-      displayName: "contributingEquation",
-      pluralDisplayName: "contributingEquation",
+      apiName: "cashFlowRecords",
+      displayName: "cashFlowRecords",
+      pluralDisplayName: "cashFlowRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "equationId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "valuefloAlgorithmsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "valuefloAlgorithmsGovernedRecords",
+      displayName: "valuefloAlgorithmsGovernedRecords",
+      pluralDisplayName: "valuefloAlgorithmsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlowGraph,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "valuefloAlgorithmsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "valuefloAlgorithmsDomainItems",
+      displayName: "valuefloAlgorithmsDomainItems",
+      pluralDisplayName: "valuefloAlgorithmsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlowGraph,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionBuildFlowGraph = defineCreateObjectAction({
   objectType: objFlowGraph,
   apiName: "build-flow-graph",
   displayName: "Build Flow Graph",
-  description: "Constructs a new directed flow graph from nodes and links, refusing cyclic recipes.",
+  description: "Constructs a directed flow graph from node and link definitions, refusing cyclic configurations.",
   status: "active",
   parameterConfiguration: {
-    graphId: reqStr(),
+    entityId: reqStr(),
+    graphName: reqStr(),
     nodeCount: reqInt(),
     linkCount: reqInt(),
-    isAcyclic: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,13 +469,13 @@ export const actionComputeCriticalPath = defineCreateObjectAction({
   objectType: objCriticalPath,
   apiName: "compute-critical-path",
   displayName: "Compute Critical Path",
-  description: "Schedules the longest path through a process network to determine minimum duration.",
+  description: "Schedules a process network and identifies the critical path through the flow graph.",
   status: "active",
   parameterConfiguration: {
-    pathId: reqStr(),
+    entityId: reqStr(),
+    pathLength: reqInt(),
     totalDuration: reqDbl(),
-    activityCount: reqInt(),
-    hasSlack: reqBool(),
+    earliestStart: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,13 +488,13 @@ export const actionEvaluateValueEquation = defineCreateObjectAction({
   objectType: objValueEquation,
   apiName: "evaluate-value-equation",
   displayName: "Evaluate Value Equation",
-  description: "Evaluates a value equation over the flow graph to recognise economic contribution.",
+  description: "Evaluates a value equation against the flow graph to determine contribution value.",
   status: "active",
   parameterConfiguration: {
-    equationId: reqStr(),
-    expression: reqStr(),
+    entityId: reqStr(),
+    equationExpression: reqStr(),
     resultValue: reqDbl(),
-    contributionWeight: reqDbl(),
+    isSatisfied: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,32 +507,13 @@ export const actionExecuteValueRollup = defineCreateObjectAction({
   objectType: objValueRollup,
   apiName: "execute-value-rollup",
   displayName: "Execute Value Rollup",
-  description: "Aggregates economic value upward through a resource hierarchy, extending beyond cost-only rollup.",
+  description: "Rolls value contributions across the flow graph beyond cost-only aggregation.",
   status: "active",
   parameterConfiguration: {
-    rollupId: reqStr(),
-    rolledValue: reqDbl(),
-    depth: reqInt(),
-    includesCost: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveTrackTrace = defineCreateObjectAction({
-  objectType: objTrackTrace,
-  apiName: "resolve-track-trace",
-  displayName: "Resolve Track and Trace",
-  description: "Resolves resource lineage across the value network, extending artefact lineage to full provenance.",
-  status: "active",
-  parameterConfiguration: {
-    traceId: reqStr(),
-    sourceResource: reqStr(),
-    targetResource: reqStr(),
-    hopCount: reqInt(),
+    entityId: reqStr(),
+    totalValue: reqDbl(),
+    costComponent: reqDbl(),
+    valueComponent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,13 +526,32 @@ export const actionRecordCashFlow = defineCreateObjectAction({
   objectType: objCashFlow,
   apiName: "record-cash-flow",
   displayName: "Record Cash Flow",
-  description: "Records a monetary flow event in the value network for economic evidence and backfill.",
+  description: "Records a monetary cash flow event within the value network graph.",
   status: "active",
   parameterConfiguration: {
-    cashFlowId: reqStr(),
+    entityId: reqStr(),
     amount: reqDbl(),
-    direction: reqStr(),
-    isSettled: reqBool(),
+    currencyCode: reqStr(),
+    flowDirection: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionResolveTrackTrace = defineCreateObjectAction({
+  objectType: objTrackTrace,
+  apiName: "resolve-track-trace",
+  displayName: "Resolve Track Trace",
+  description: "Resolves a track trace through the flow graph from origin to destination node.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    originNodeId: reqStr(),
+    destinationNodeId: reqStr(),
+    traceDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

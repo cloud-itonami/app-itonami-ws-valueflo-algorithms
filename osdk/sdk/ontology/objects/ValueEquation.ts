@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlowGraph } from './FlowGraph.js';
-import type { ValueRollup } from './ValueRollup.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +17,33 @@ import type {
 
 export namespace ValueEquation {
   export type PropertyKeys =
-    | 'computedAt'
-    | 'contributionWeight'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equationId'
+    | 'entityId'
+    | 'equationExpression'
+    | 'evaluatedAt'
     | 'executionMode'
-    | 'expression'
     | 'governanceStatus'
-    | 'graphId'
+    | 'isSatisfied'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resultValue'
+    | 'tolerance'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceGraph: $SingleLinkAccessor<FlowGraph>;
-    readonly valueRollups: ValueRollup.ObjectSet;
+    readonly sourceGraphs: FlowGraph.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContributionWeight'
-     */
-    readonly contributionWeight: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +59,21 @@ export namespace ValueEquation {
     /**
      *   property status: active
      *
-     *   display name: 'EquationId'
+     *   display name: 'EntityId'
      */
-    readonly equationId: $PropType['string'];
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EquationExpression'
+     */
+    readonly equationExpression: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EvaluatedAt'
+     */
+    readonly evaluatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +83,39 @@ export namespace ValueEquation {
     /**
      *   property status: active
      *
-     *   display name: 'Expression'
-     */
-    readonly expression: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GraphId'
+     *   display name: 'IsSatisfied'
      */
-    readonly graphId: $PropType['string'] | undefined;
+    readonly isSatisfied: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ResultValue'
      */
     readonly resultValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Tolerance'
+     */
+    readonly tolerance: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +149,16 @@ export interface ValueEquation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ValueEquation';
-  primaryKeyApiName: 'equationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ValueEquation.ObjectSet;
     props: ValueEquation.Props;
     linksType: ValueEquation.Links;
     strictProps: ValueEquation.StrictProps;
-    requiredProps: 'equationId';
+    requiredProps: 'entityId';
     apiName: 'ValueEquation';
-    description: 'A mathematical expression that recognises economic contribution across a value network, distinct from credit-based mechanisms.';
+    description: 'A mathematical equation expressing the value of a contribution within the value network, recognising contribution by equation rather than by credit mechanism.';
     displayName: 'Value Equation';
     icon: {
       type: 'blueprint';
@@ -148,31 +167,24 @@ export interface ValueEquation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceGraph: $ObjectMetadata.Link<FlowGraph, false>;
-      valueRollups: $ObjectMetadata.Link<ValueRollup, true>;
+      sourceGraphs: $ObjectMetadata.Link<FlowGraph, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'equationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContributionWeight'
-       */
-      contributionWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,9 +200,21 @@ export interface ValueEquation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquationId'
+       *   display name: 'EntityId'
        */
-      equationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EquationExpression'
+       */
+      equationExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EvaluatedAt'
+       */
+      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +224,39 @@ export interface ValueEquation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Expression'
-       */
-      expression: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GraphId'
+       *   display name: 'IsSatisfied'
        */
-      graphId: $PropertyDef<'string', 'nullable', 'single'>;
+      isSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ResultValue'
        */
       resultValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Tolerance'
+       */
+      tolerance: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +272,7 @@ export interface ValueEquation extends $ObjectTypeDefinition {
     };
     rid: 'ri.ValueEquation';
     status: 'ACTIVE';
-    titleProperty: 'equationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +282,7 @@ export const ValueEquation = {
   type: 'object',
   apiName: 'ValueEquation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'equationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ValueEquation',

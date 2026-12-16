@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveTrackTrace {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    destinationNodeId: {
+      displayName: 'DestinationNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,22 +53,28 @@ export namespace resolveTrackTrace {
       nullable: false;
       type: 'string';
     };
-    hopCount: {
-      displayName: 'HopCount';
+    isComplete: {
+      displayName: 'IsComplete';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'boolean';
     };
-    sourceResource: {
-      displayName: 'SourceResource';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originNodeId: {
+      displayName: 'OriginNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetResource: {
-      displayName: 'TargetResource';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     tracedAt: {
@@ -59,11 +83,11 @@ export namespace resolveTrackTrace {
       nullable: true;
       type: 'timestamp';
     };
-    traceId: {
-      displayName: 'TraceId';
+    traceDepth: {
+      displayName: 'TraceDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +104,34 @@ export namespace resolveTrackTrace {
   };
 
   /**
-   * Resolves resource lineage across the value network, extending artefact lineage to full provenance.
+   * Resolves a track trace through the flow graph from origin to destination node.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly destinationNodeId: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hopCount: ActionParam.PrimitiveType<'integer'>;
+    readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sourceResource: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetResource: ActionParam.PrimitiveType<'string'>;
+    readonly originNodeId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly tracedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly traceId: ActionParam.PrimitiveType<'string'>;
+    readonly traceDepth: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace resolveTrackTrace {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Resolves resource lineage across the value network, extending artefact lineage to full provenance.
+     * Resolves a track trace through the flow graph from origin to destination node.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveTrackTrace.Params,
@@ -124,29 +156,33 @@ export namespace resolveTrackTrace {
 }
 
 /**
- * Resolves resource lineage across the value network, extending artefact lineage to full provenance.
+ * Resolves a track trace through the flow graph from origin to destination node.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} destinationNodeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} hopCount
- * @param {ActionParam.PrimitiveType<"string">} sourceResource
- * @param {ActionParam.PrimitiveType<"string">} targetResource
+ * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originNodeId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [tracedAt]
- * @param {ActionParam.PrimitiveType<"string">} traceId
+ * @param {ActionParam.PrimitiveType<"integer">} traceDepth
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface resolveTrackTrace extends ActionDefinition<resolveTrackTrace.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveTrackTrace';
-    description: 'Resolves resource lineage across the value network, extending artefact lineage to full provenance.';
-    displayName: 'Resolve Track and Trace';
+    description: 'Resolves a track trace through the flow graph from origin to destination node.';
+    displayName: 'Resolve Track Trace';
     modifiedEntities: {
       TrackTrace: {
         created: true;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CashFlow } from './CashFlow.js';
+import type { FlowGraph } from './FlowGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace TrackTrace {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'destinationNodeId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hopCount'
-    | 'sourceResource'
-    | 'targetResource'
+    | 'isComplete'
+    | 'ontologyVerificationState'
+    | 'originNodeId'
+    | 'repositoryAnchorId'
     | 'tracedAt'
-    | 'traceId'
+    | 'traceDepth'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cashFlows: CashFlow.ObjectSet;
+    readonly sourceGraphs: FlowGraph.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +53,21 @@ export namespace TrackTrace {
     /**
      *   property status: active
      *
+     *   display name: 'DestinationNodeId'
+     */
+    readonly destinationNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,21 +83,27 @@ export namespace TrackTrace {
     /**
      *   property status: active
      *
-     *   display name: 'HopCount'
+     *   display name: 'IsComplete'
      */
-    readonly hopCount: $PropType['integer'] | undefined;
+    readonly isComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceResource'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceResource: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetResource'
+     *   display name: 'OriginNodeId'
      */
-    readonly targetResource: $PropType['string'] | undefined;
+    readonly originNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +113,9 @@ export namespace TrackTrace {
     /**
      *   property status: active
      *
-     *   display name: 'TraceId'
+     *   display name: 'TraceDepth'
      */
-    readonly traceId: $PropType['string'];
+    readonly traceDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +149,17 @@ export interface TrackTrace extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TrackTrace';
-  primaryKeyApiName: 'traceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TrackTrace.ObjectSet;
     props: TrackTrace.Props;
     linksType: TrackTrace.Links;
     strictProps: TrackTrace.StrictProps;
-    requiredProps: 'traceId';
+    requiredProps: 'entityId';
     apiName: 'TrackTrace';
-    description: 'Resource lineage tracking that extends artefact lineage to full resource provenance across the value network.';
-    displayName: 'Track and Trace';
+    description: 'A traceable record of value movement through the flow graph, enabling end-to-end provenance from origin to destination.';
+    displayName: 'Track Trace';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,24 @@ export interface TrackTrace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cashFlows: $ObjectMetadata.Link<CashFlow, true>;
+      sourceGraphs: $ObjectMetadata.Link<FlowGraph, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'traceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +194,21 @@ export interface TrackTrace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DestinationNodeId'
+       */
+      destinationNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,21 +224,27 @@ export interface TrackTrace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HopCount'
+       *   display name: 'IsComplete'
        */
-      hopCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceResource'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceResource: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetResource'
+       *   display name: 'OriginNodeId'
        */
-      targetResource: $PropertyDef<'string', 'nullable', 'single'>;
+      originNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +254,9 @@ export interface TrackTrace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TraceId'
+       *   display name: 'TraceDepth'
        */
-      traceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      traceDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface TrackTrace extends $ObjectTypeDefinition {
     };
     rid: 'ri.TrackTrace';
     status: 'ACTIVE';
-    titleProperty: 'traceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const TrackTrace = {
   type: 'object',
   apiName: 'TrackTrace',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'traceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TrackTrace',

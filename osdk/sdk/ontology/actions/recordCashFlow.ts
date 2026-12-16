@@ -17,10 +17,10 @@ export namespace recordCashFlow {
       nullable: false;
       type: 'double';
     };
-    cashFlowId: {
-      displayName: 'CashFlowId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,8 +29,8 @@ export namespace recordCashFlow {
       nullable: false;
       type: 'timestamp';
     };
-    direction: {
-      displayName: 'Direction';
+    currencyCode: {
+      displayName: 'CurrencyCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,8 +41,20 @@ export namespace recordCashFlow {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    flowDirection: {
+      displayName: 'FlowDirection';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,20 +65,26 @@ export namespace recordCashFlow {
       nullable: false;
       type: 'string';
     };
-    isSettled: {
-      displayName: 'IsSettled';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    occurredAt: {
-      displayName: 'OccurredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    settledAt: {
+      displayName: 'SettledAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    traceId: {
-      displayName: 'TraceId';
+    sourceNodeId: {
+      displayName: 'SourceNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace recordCashFlow {
   };
 
   /**
-   * Records a monetary flow event in the value network for economic evidence and backfill.
+   * Records a monetary cash flow event within the value network graph.
    */
   export interface Params {
     readonly amount: ActionParam.PrimitiveType<'double'>;
 
-    readonly cashFlowId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly direction: ActionParam.PrimitiveType<'string'>;
+    readonly currencyCode: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly flowDirection: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSettled: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occurredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly traceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly settledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly sourceNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordCashFlow {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a monetary flow event in the value network for economic evidence and backfill.
+     * Records a monetary cash flow event within the value network graph.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordCashFlow.Params,
@@ -132,29 +156,32 @@ export namespace recordCashFlow {
 }
 
 /**
- * Records a monetary flow event in the value network for economic evidence and backfill.
+ * Records a monetary cash flow event within the value network graph.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} amount
- * @param {ActionParam.PrimitiveType<"string">} cashFlowId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} direction
+ * @param {ActionParam.PrimitiveType<"string">} currencyCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} flowDirection
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isSettled
- * @param {ActionParam.PrimitiveType<"timestamp">} [occurredAt]
- * @param {ActionParam.PrimitiveType<"string">} [traceId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [settledAt]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordCashFlow extends ActionDefinition<recordCashFlow.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordCashFlow';
-    description: 'Records a monetary flow event in the value network for economic evidence and backfill.';
+    description: 'Records a monetary cash flow event within the value network graph.';
     displayName: 'Record Cash Flow';
     modifiedEntities: {
       CashFlow: {
